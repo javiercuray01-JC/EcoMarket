@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EcoMarket | Tienda-Online</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"/>
+</head>
+<body id="body">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <img src="imagenes/ecomarket.png" width="45" height="45" alt="Logo">EcoMarket</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a href="#Promociones" class="nav-link">Promociones</a>
+        </li>
+        <li class="nav-item">
+          <a href="#Productos" class="nav-link">Productos</a>
+        </li>
+      </ul>
+      <!-- Botón del carrito -->
+      <div class="dropdown ms-3">
+        <button class="btn btn-outline-light position-relative dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="bi bi-cart3 fs-5"></i>
+          <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end p-3" style="min-width: 300px;">
+          <h6>Carrito de Compras</h6>
+          <div id="cart-items" class="mb-2">Tu carrito está vacío</div>
+          <strong>Total: S/<span id="cart-total">0.00</span></strong>
+          <div class="mt-2 d-grid gap-2">
+            <button id="clear-cart" class="btn btn-sm btn-danger">Vaciar carrito</button>
+            <button id="checkout" class="btn btn-sm btn-success">Pagar</button>
+          </div>
+        </ul>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- CONTENIDO PRINCIPAL -->
+<main class="container my-5">
+  <section id="Promociones" class="container-fluid mb-5">
+    <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+      </div>
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="imagenes/carrusel.png" class="d-block w-100" alt="Descuentos en productos alimenticios seleccionados">
+        </div>
+        <div class="carousel-item">
+          <img src="imagenes/cr.png" class="d-block w-100" alt="Ecomarket tu mejor opcion y aliada para tu bolsillo">
+        </div>
+        <div class="carousel-item">
+          <img src="imagenes/carre.png" class="d-block w-100" alt="Promoción especial en frutas y verduras">
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Anterior</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Siguiente</span>
+      </button>
+    </div>
+  </section>
+
+  <section id="Productos" class="mb-5">
+    <h2 class="mb-4 text-dark">Nuestros productos</h2>
+    <div class="row" id="proyectos-container">
+      <!-- Productos se cargan aquí dinámicamente -->
+    </div>
+  </section>
+
+  <footer class="footer-wrap bg-light py-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <h2 class="mb-3">Comunícate con nosotros</h2>
+          <ul class="list-unstyled">
+            <li class="mb-3 d-flex">
+              <i class="bi bi-envelope-fill me-2 fs-5 text-primary"></i>
+              <div>
+                <strong>Escríbenos:</strong><br>
+                <span>
+                  Estamos para ayudarte, brindarte una mejor experiencia y que tu seguridad sea nuestra prioridad.<br>
+                  <a href="mailto:javiercuray01@gmail.com">javiercuray01@gmail.com</a>
+                </span>
+              </div>
+            </li>
+            <li class="mb-3 d-flex">
+              <i class="bi bi-telephone-fill me-2 fs-5 text-primary"></i>
+              <div>
+                <strong>Llámanos al:</strong><br>
+                <a href="tel:51966342139">966 342 139</a>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<!-- FOOTER FINAL -->
+<footer class="bg-dark text-white text-center py-3 mt5">
+  <p class="mb-0">&copy; EcoMarket nuestra Tienda-Online en proceso. Todos los derechos reservados 2025.</p>
+</footer>
+
+<!-- MODAL DE PAGO EXITOSO -->
+<div class="modal fade" id="pagoExitosoModal" tabindex="-1" aria-labelledby="pagoExitosoModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-success text-white">
+        <h5 class="modal-title" id="pagoExitosoModalLabel">¡Pago Exitoso!</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        Gracias por tu compra. Tu pedido ha sido procesado con éxito.
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success" data-bs-dismiss="modal">Aceptar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script type="module">
+  import { proyectos } from './projects.js';
+
+  const proyectosContainer = document.getElementById('proyectos-container');
+  const cartItemsContainer = document.getElementById("cart-items");
+  const cartCount = document.getElementById("cart-count");
+  const cartTotal = document.getElementById("cart-total");
+  const clearCartBtn = document.getElementById("clear-cart");
+  const checkoutBtn = document.getElementById("checkout");
+
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  const formatoSoles = new Intl.NumberFormat("es-PE", {
+    style: "currency",
+    currency: "PEN"
+  });
+
+  function saveCart() {
+    localStorage.setItem("cart", JSON.stringify(cart));
+  }
+
+  function renderCart() {
+    cartItemsContainer.innerHTML = "";
+
+    if (cart.length === 0) {
+      cartItemsContainer.textContent = "Tu carrito está vacío";
+      cartCount.textContent = "0";
+      cartTotal.textContent = "0.00";
+      return;
+    }
+
+    let total = 0;
+
+    cart.forEach((item, index) => {
+      total += item.precio * item.cantidad;
+      const itemDiv = document.createElement("div");
+      itemDiv.classList.add("d-flex", "justify-content-between", "align-items-center", "mb-2");
+      itemDiv.innerHTML = `
+        <div>
+          <strong>${item.nombre}</strong><br>
+          Cant: ${item.cantidad} x S/${item.precio.toFixed(2)}
+        </div>
+        <div class="btn-group" role="group">
+          <button class="btn btn-sm btn-outline-danger remove-item" data-index="${index}">
+            <i class="bi bi-dash"></i>
+          </button>
+          <button class="btn btn-sm btn-outline-secondary delete-item" data-index="${index}">
+            <i class="bi bi-trash"></i>
+          </button>
+        </div>
+      `;
+      cartItemsContainer.appendChild(itemDiv);
+    });
+
+    cartCount.textContent = cart.reduce((acc, item) => acc + item.cantidad, 0);
+    cartTotal.textContent = formatoSoles.format(total);
+
+    document.querySelectorAll(".remove-item").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const i = btn.dataset.index;
+        if (cart[i].cantidad > 1) {
+          cart[i].cantidad--;
+        } else {
+          cart.splice(i, 1);
+        }
+        saveCart();
+        renderCart();
+      });
+    });
+
+    document.querySelectorAll(".delete-item").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const i = btn.dataset.index;
+        cart.splice(i, 1);
+        saveCart();
+        renderCart();
+      });
+    });
+  }
+
+  function addToCart(nombre, precio) {
+    let item = cart.find(p => p.nombre === nombre);
+    if (item) {
+      item.cantidad++;
+    } else {
+      cart.push({ nombre, precio, cantidad: 1 });
+    }
+    saveCart();
+    renderCart();
+  }
+
+  clearCartBtn.addEventListener("click", () => {
+    cart = [];
+    saveCart();
+    renderCart();
+  });
+
+  checkoutBtn.addEventListener("click", () => {
+    if (cart.length === 0) {
+      alert("Tu carrito está vacío");
+      return;
+    }
+
+    const pagoModal = new bootstrap.Modal(document.getElementById("pagoExitosoModal"));
+    pagoModal.show();
+
+    cart = [];
+    saveCart();
+    renderCart();
+  });
+
+  function cargarProyectos() {
+    proyectosContainer.innerHTML = '';
+    proyectos.forEach(proyecto => {
+      const proyectoCard = `
+        <div class="col-md-6 col-lg-4 mb-4">
+          <div class="card shadow-sm h-100">
+            <img src="${proyecto.imagen}" class="card-img-top" alt="${proyecto.titulo}"/>
+            <div class="card-body">
+              <h5 class="card-title">${proyecto.titulo}</h5>
+              <p class="card-text">${proyecto.descripcion}</p>
+              <p class="fw-bold text-success">Precio: S/${proyecto.precio.toFixed(2)}</p>
+              <button class="btn btn-success w-100 add-to-cart" data-nombre="${proyecto.titulo}" data-precio="${proyecto.precio}">
+                Añadir al carrito 
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+      proyectosContainer.innerHTML += proyectoCard;
+    });
+
+    document.querySelectorAll(".add-to-cart").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        const nombre = e.target.dataset.nombre;
+        const precio = parseFloat(e.target.dataset.precio);
+        addToCart(nombre, precio);
+      });
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    cargarProyectos();
+    renderCart();
+  });
+</script>
+
+</body>
+</html>
